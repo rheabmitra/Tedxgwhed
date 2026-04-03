@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEDxGWH Ed | Finding North</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --ted-red: #E62B1E;
+            --dark: #1a1a1a;
+            --light: #ffffff;
+            --off-white: #f8f8f8;
+            --gray: #666666;
+            --light-gray: #999999;
+            --border: #e0e0e0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--ted-red);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--ted-red);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--ted-red);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 6rem 5% 4rem;
+            position: relative;
+            background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(230, 43, 30, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(230, 43, 30, 0.05) 0%, transparent 40%);
+            animation: pulse 10s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+
+        .tedx-badge {
+            display: inline-block;
+            background: var(--ted-red);
+            color: var(--light);
+            padding: 0.8rem 2rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 10vw, 6rem);
+            font-weight: 400;
+            line-height: 1;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--ted-red);
+            display: block;
+            margin-top: 0.5rem;
+        }
+
+        .hero .subtitle {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 4rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .meta-item {
+            text-align: center;
+            padding: 1.5rem 2rem;
+            background: var(--light);
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .meta-item .label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--ted-red);
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+
+        .meta-item .value {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            color: var(--ted-red);
+            z-index: 1;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 4rem;
+            text-align: center;
+        }
+
+        .section-tag {
+            color: var(--ted-red);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 400;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        /* Theme Section */
+        .theme-section {
+            background: var(--off-white);
+            position: relative;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .theme-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .theme-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-style: italic;
+            line-height: 1.6;
+            color: var(--dark);
+            border-left: 4px solid var(--ted-red);
+            padding-left: 2rem;
+        }
+
+        .theme-points {
+            list-style: none;
+        }
+
+        .theme-points li {
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .theme-points li::before {
+            content: '→';
+            color: var(--ted-red);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Speakers Section */
+        .speakers-section {
+            background: var(--light);
+        }
+
+        .speakers-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .speaker-card {
+            background: var(--light);
+            padding: 3rem;
+            border-radius: 0;
+            transition: all 0.3s;
+            position: relative;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+        }
+
+        .speaker-card:hover {
+            border-color: var(--ted-red);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(230, 43, 30, 0.1);
+        }
+
+        .speaker-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--ted-red);
+            transform: scaleY(0);
+            transition: transform 0.3s;
+        }
+
+        .speaker-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .speaker-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .speaker-title {
+            color: var(--ted-red);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+        }
+
+        .speaker-bio {
+            color: var(--gray);
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .speaker-highlight {
+            display: inline-block;
+            background: rgba(230, 43, 30, 0.1);
+            color: var(--dark);
+            padding: 0.3rem 0.8rem;
+            border-radius: 0;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin: 0.5rem 0;
+            border: 1px solid rgba(230, 43, 30, 0.2);
+        }
+
+        /* Team Section */
+        .team-section {
+            background: var(--off-white);
+            border-top: 1px solid var(--border);
+        }
+
+        .organizers {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .organizer {
+            text-align: center;
+            padding: 4rem 3rem;
+            background: var(--light);
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .organizer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--ted-red);
+        }
+
+        .organizer-avatar {
+            width: 100px;
+            height: 100px;
+            background: transparent;
+            border: 3px solid var(--ted-red);
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: var(--ted-red);
+            font-weight: 300;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .organizer h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .organizer-role {
+            color: var(--ted-red);
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 1.5rem;
+        }
+
+        .organizer-contact {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .organizer-contact a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        .organizer-contact a:hover {
+            color: var(--ted-red);
+        }
+
+        /* Logistics */
+        .logistics-section {
+            background: var(--light);
+            border-top: 1px solid var(--border);
+        }
+
+        .logistics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .logistic-item {
+            padding: 2.5rem;
+            background: var(--off-white);
+            border: 1px solid var(--border);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .logistic-item:hover {
+            border-color: var(--ted-red);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .logistic-item h4 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--ted-red);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .logistic-item p {
+            color: var(--dark);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--light);
+            padding: 5rem 5%;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--light);
+        }
+
+        .footer-logo span {
+            color: var(--ted-red);
+            font-weight: 700;
+        }
+
+        .footer-tagline {
+            color: var(--light-gray);
+            font-style: italic;
+            margin-bottom: 2rem;
+            font-size: 1.2rem;
+        }
+
+        .contact-info {
+            margin-top: 3rem;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .contact-info p {
+            color: var(--light-gray);
+            margin: 0.5rem 0;
+        }
+
+        .contact-info a {
+            color: var(--ted-red);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .theme-content,
+            .speakers-grid,
+            .organizers,
+            .logistics-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-meta {
+                gap: 1rem;
+            }
+
+            .meta-item {
+                padding: 1rem;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">TEDxGWH Ed</div>
+        <ul class="nav-links">
+            <li><a href="#theme">Theme</a></li>
+            <li><a href="#speakers">Speakers</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#logistics">Logistics</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="tedx-badge">TEDx Event</div>
+        <h1>Finding North:<br><em>Navigating Life's Unwritten Map</em></h1>
+        <p class="subtitle">An independently organized TED event</p>
+        
+        <div class="hero-meta">
+            <div class="meta-item">
+                <div class="label">Date</div>
+                <div class="value">July 31, 2026</div>
+            </div>
+            <div class="meta-item">
+                <div class="label">Venue</div>
+                <div class="value">Greenwood High Bannerghatta<br>ISC Campus Auditorium</div>
+            </div>
+            <div class="meta-item">
+                <div class="label">Audience</div>
+                <div class="value">Grades 9–12</div>
+            </div>
+            <div class="meta-item">
+                <div class="label">Duration</div>
+                <div class="value">6 Hours</div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
+            </svg>
+        </div>
+    </section>
+
+    <section id="theme" class="theme-section">
+        <div class="section-header">
+            <span class="section-tag">The Big Idea</span>
+            <h2>Theme Meaning</h2>
+        </div>
+        
+        <div class="theme-content">
+            <div class="theme-quote">
+                "Finding North — Navigating Life's Unwritten Map is about discovering your own direction when life doesn't give you a guide. It's a reminder that even without a perfect plan, you can create your own compass, trust it, and move confidently toward your purpose."
+            </div>
+            
+            <ul class="theme-points">
+                <li>Navigating uncertainty and embracing the unknown</li>
+                <li>Exploring passions and personal discovery</li>
+                <li>Redefining success on your own terms</li>
+                <li>Creating your own compass in a world without maps</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="speakers" class="speakers-section">
+        <div class="section-header">
+            <span class="section-tag">The Voices</span>
+            <h2>Speakers</h2>
+        </div>
+
+        <div class="speakers-grid">
+            <div class="speaker-card">
+                <div class="speaker-name">Swami Manohar</div>
+                <div class="speaker-title">Technology Pioneer & Innovator</div>
+                <div class="speaker-bio">
+                    A pioneer in Indian technology who co-invented the Simputer and co-founded Strand Life Sciences, India's first academic incubating company. 
+                    <span class="speaker-highlight">PhD from Brown University</span> and legacy as an IISc professor. Recipient of the Dewang Mehta Award and founder of the Jed-i program dedicated to nurturing the next generation of "gifted" engineers.
+                </div>
+            </div>
+
+            <div class="speaker-card">
+                <div class="speaker-name">Vittal Bhandary</div>
+                <div class="speaker-title">Visionary Educationist</div>
+                <div class="speaker-bio">
+                    Scaled Little Elly from a single center to a massive network of <span class="speaker-highlight">140+ preschools</span> and K-12 institutions. A master of <span class="speaker-highlight">sustainable scalability</span>, successfully bridging the gap between child-centric learning and corporate childcare for giants like Wipro and TVS Motors. Accomplished speaker at forums like the Education Innovation Summit.
+                </div>
+            </div>
+
+            <div class="speaker-card">
+                <div class="speaker-name">Pankaj Chhaparwal</div>
+                <div class="speaker-title">Founder, Cricbuzz</div>
+                <div class="speaker-bio">
+                    Transformed a 2004 startup into a global digital powerhouse with over <span class="speaker-highlight">125 million monthly active users</span>. Master of <span class="speaker-highlight">niche disruption</span>, successfully steered the brand through acquisition by Times Internet while maintaining its status as the world's most-visited cricket destination.
+                </div>
+            </div>
+
+            <div class="speaker-card">
+                <div class="speaker-name">Chirantan Bhabhra</div>
+                <div class="speaker-title">Founder, Storywallahs & Catalyst</div>
+                <div class="speaker-bio">
+                    Founder of Storywallahs and Catalyst Educational Initiatives, with experience building ventures at the intersection of education, communication, storytelling, and leadership training. Expert in narrative-driven learning and educational innovation.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="team" class="team-section">
+        <div class="section-header">
+            <span class="section-tag">The Minds Behind</span>
+            <h2>Organizing Team</h2>
+        </div>
+
+        <div class="organizers">
+            <div class="organizer">
+                <div class="organizer-avatar">R</div>
+                <h3>Rhea Mitra</h3>
+                <div class="organizer-role">Leads Vision, Creative Director</div>
+                <div class="organizer-contact">
+                    <a href="tel:+917349037778">+91 73490 37778</a>
+                </div>
+            </div>
+
+            <div class="organizer">
+                <div class="organizer-avatar">S</div>
+                <h3>Sanaya Bansal</h3>
+                <div class="organizer-role">Leads Strategy & Executive Director</div>
+                <div class="organizer-contact">
+                    <a href="tel:+917892326525">+91 78923 26525</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="logistics" class="logistics-section">
+        <div class="section-header">
+            <span class="section-tag">Event Details</span>
+            <h2>Logistics & Overview</h2>
+        </div>
+
+        <div class="logistics-grid">
+            <div class="logistic-item">
+                <h4>Event Name</h4>
+                <p>TEDxGWH Ed – Finding North</p>
+            </div>
+            <div class="logistic-item">
+                <h4>Type</h4>
+                <p>Motivational speaking event</p>
+            </div>
+            <div class="logistic-item">
+                <h4>Date</h4>
+                <p>July 31, 2026</p>
+            </div>
+            <div class="logistic-item">
+                <h4>Venue</h4>
+                <p>Greenwood High Bannerghatta ISC Campus Auditorium</p>
+            </div>
+            <div class="logistic-item">
+                <h4>Audience</h4>
+                <p>High school students (Grades 9–12)</p>
+            </div>
+            <div class="logistic-item">
+                <h4>Duration</h4>
+                <p>6 hours</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">TEDx<span>GWH</span> Ed</div>
+            <p class="footer-tagline">"Finding North: Navigating Life's Unwritten Map"</p>
+            <p style="color: #999; margin-bottom: 2rem;">An independently organized TED event</p>
+            
+            <div class="contact-info">
+                <p>Organized by Rhea Mitra & Sanaya Bansal</p>
+                <p>Greenwood High School | July 31, 2026</p>
+                <p style="margin-top: 1rem;">
+                    <a href="tel:+917349037778">+91 73490 37778</a> | 
+                    <a href="tel:+917892326525">+91 78923 26525</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach((section) => {
+            section.classList.add('fade-in');
+            observer.observe(section);
+        });
+
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+        });
+    </script>
+
+</body>
+</html>
